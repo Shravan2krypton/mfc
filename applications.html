@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MFC Applications | Powering the World</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <style>
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .app-card {
+            padding: 3rem 2rem;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.02);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-card:hover {
+            border-color: var(--secondary);
+            background: rgba(0, 212, 255, 0.05);
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .app-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 2rem;
+            color: #fff;
+            transition: var(--transition-smooth);
+        }
+
+        .app-card:hover .app-icon-wrapper {
+            transform: rotateY(180deg);
+            box-shadow: 0 0 20px var(--secondary);
+        }
+
+        .app-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .app-card p {
+            opacity: 0.7;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .glow-dot {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: var(--secondary);
+            filter: blur(80px);
+            opacity: 0;
+            transition: 0.5s;
+            pointer-events: none;
+        }
+
+        .app-card:hover .glow-dot {
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <div id="loader"><div class="loader-circle"></div></div>
+    <div id="scroll-progress"></div>
+
+    <nav>
+        <a href="index.html" class="logo">
+            <i class="fas fa-microbe gradient-text"></i>
+            <span>MFC <span class="gradient-text">Tech</span></span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="working.html">Working</a></li>
+            <li><a href="components.html">Components</a></li>
+            <li><a href="applications.html">Applications</a></li>
+            <li><a href="future.html">Future</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="page-header" style="min-height: 40vh; text-align: center; padding-top: 150px;">
+        <h1 class="gradient-text" style="font-size: 3.5rem;" data-aos="fade-down">Real-World Applications</h1>
+        <p style="opacity: 0.8; font-size: 1.2rem;" data-aos="fade-up">From Local Solutions to Global Sustainability</p>
+    </section>
+
+    <section>
+        <div class="container" style="max-width: 1200px; margin: 0 auto; width: 100%;">
+            <div class="app-grid">
+                
+                <div class="app-card" data-aos="fade-up">
+                    <div class="glow-dot" style="top: -50px; left: -50px;"></div>
+                    <div style="height: 150px; overflow: hidden; border-radius: 15px; margin-bottom: 20px;">
+                        <img src="assets/img/4.png" alt="Wastewater" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <h3>Wastewater Treatment</h3>
+                    <p>Simultaneous electricity generation and organic contaminant removal from municipal and industrial wastewater.</p>
+                </div>
+
+                <div class="app-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="glow-dot" style="bottom: -50px; right: -50px;"></div>
+                    <div style="height: 150px; overflow: hidden; border-radius: 15px; margin-bottom: 20px;">
+                        <img src="assets/img/2.png" alt="Smart City" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <h3>Smart Green Cities</h3>
+                    <p>Integrating MFCs into urban infrastructure for decentralized power supply and autonomous waste management.</p>
+                </div>
+
+                <div class="app-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="glow-dot" style="top: 20%; left: 10%;"></div>
+                    <div class="app-icon-wrapper"><i class="fas fa-sensor"></i></div>
+                    <h3>Biosensors</h3>
+                    <p>Using MFCs as self-powered sensors for real-time monitoring of water quality and toxicity levels.</p>
+                </div>
+
+                <div class="app-card" data-aos="fade-up">
+                    <div class="app-icon-wrapper"><i class="fas fa-tractor"></i></div>
+                    <h3>Agricultural Waste</h3>
+                    <p>Processing manure and crop residues to provide local power for farms and remote rural communities.</p>
+                </div>
+
+                <div class="app-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="app-icon-wrapper"><i class="fas fa-microchip"></i></div>
+                    <h3>Remote Devices</h3>
+                    <p>Powering small-scale electronics, IoT nodes, and environmental monitoring equipment in deep sea or space.</p>
+                </div>
+
+                <div class="app-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="app-icon-wrapper"><i class="fas fa-industry"></i></div>
+                    <h3>Industrial Management</h3>
+                    <p>Recovery of precious energy from food processing and chemical industry waste streams.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p style="opacity: 0.6; text-align: center;">&copy; 2026 MFC Tech. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Magnetic effect for cards
+        document.querySelectorAll('.app-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.querySelector('.glow-dot').style.left = `${x - 50}px`;
+                card.querySelector('.glow-dot').style.top = `${y - 50}px`;
+            });
+        });
+    </script>
+</body>
+</html>

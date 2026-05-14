@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Working Principle | How MFC Generates Power</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <style>
+        .mfc-diagram {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            border-radius: 30px;
+            padding: 40px;
+            position: relative;
+            border: 1px solid var(--glass-border);
+        }
+
+        .chamber {
+            fill: rgba(0, 255, 136, 0.1);
+            stroke: var(--primary);
+            stroke-width: 2;
+        }
+
+        .electrode {
+            fill: #333;
+            stroke: var(--secondary);
+            stroke-width: 2;
+        }
+
+        .electron {
+            fill: var(--secondary);
+            filter: drop-shadow(0 0 5px var(--secondary));
+        }
+
+        .proton {
+            fill: #ffaa00;
+            filter: drop-shadow(0 0 5px #ffaa00);
+        }
+
+        @keyframes moveElectron {
+            0% { transform: translate(0, 0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translate(300px, -150px); opacity: 0; }
+        }
+
+        .anim-electron {
+            animation: moveElectron 3s infinite linear;
+        }
+
+        .step-box {
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            margin-bottom: 20px;
+            background: rgba(0, 255, 136, 0.05);
+            transition: var(--transition-smooth);
+        }
+
+        .step-box:hover {
+            background: rgba(0, 255, 136, 0.1);
+            transform: translateX(10px);
+        }
+
+        .step-number {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-right: 15px;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <div id="loader"><div class="loader-circle"></div></div>
+    <div id="scroll-progress"></div>
+
+    <nav>
+        <a href="index.html" class="logo">
+            <i class="fas fa-microbe gradient-text"></i>
+            <span>MFC <span class="gradient-text">Tech</span></span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="working.html">Working</a></li>
+            <li><a href="components.html">Components</a></li>
+            <li><a href="applications.html">Applications</a></li>
+            <li><a href="future.html">Future</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="btn btn-outline" style="padding: 10px 15px;"><i class="fas fa-moon"></i></button>
+        </div>
+    </nav>
+
+    <section class="page-header" style="min-height: 40vh; text-align: center; padding-top: 150px;">
+        <h1 class="gradient-text" style="font-size: 3.5rem;" data-aos="fade-down">How It Works</h1>
+        <p style="opacity: 0.8; font-size: 1.2rem;" data-aos="fade-up">The Bio-Electrochemical Process</p>
+    </section>
+
+    <section>
+        <div class="container" style="max-width: 1200px; margin: 0 auto; width: 100%;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 60px; align-items: start;">
+                
+                <!-- SVG Diagram -->
+                <div class="mfc-diagram" data-aos="zoom-in">
+                    <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Anode Chamber -->
+                        <rect x="100" y="150" width="250" height="250" class="chamber" rx="10" />
+                        <text x="150" y="130" fill="var(--primary)" font-weight="bold">ANODE CHAMBER</text>
+                        
+                        <!-- Cathode Chamber -->
+                        <rect x="450" y="150" width="250" height="250" class="chamber" rx="10" style="stroke: var(--accent); fill: rgba(0, 136, 255, 0.1);" />
+                        <text x="500" y="130" fill="var(--accent)" font-weight="bold">CATHODE CHAMBER</text>
+                        
+                        <!-- Membrane -->
+                        <rect x="350" y="150" width="100" height="250" fill="rgba(255,255,255,0.1)" stroke="var(--glass-border)" />
+                        <text x="365" y="140" fill="white" font-size="12" font-weight="bold">PEM</text>
+
+                        <!-- Electrodes -->
+                        <rect x="150" y="180" width="20" height="190" class="electrode" />
+                        <rect x="630" y="180" width="20" height="190" class="electrode" />
+                        
+                        <!-- External Circuit -->
+                        <path d="M 160 180 L 160 50 L 640 50 L 640 180" fill="none" stroke="var(--secondary)" stroke-width="3" stroke-dasharray="5" />
+                        <circle cx="400" cy="50" r="20" fill="var(--bg-dark)" stroke="var(--secondary)" stroke-width="2" />
+                        <path d="M 390 55 L 400 40 L 410 55" fill="var(--secondary)" /> <!-- Arrow -->
+                        
+                        <!-- Electrons Animation -->
+                        <circle r="5" class="electron anim-electron" style="animation-delay: 0s;" />
+                        <circle r="5" class="electron anim-electron" style="animation-delay: 1s;" />
+                        <circle r="5" class="electron anim-electron" style="animation-delay: 2s;" />
+
+                        <!-- Protons -->
+                        <circle cx="360" cy="250" r="4" class="proton">
+                            <animate attributeName="cx" from="200" to="600" dur="4s" repeatCount="indefinite" />
+                        </circle>
+                        <circle cx="360" cy="300" r="4" class="proton">
+                            <animate attributeName="cx" from="220" to="580" dur="3s" repeatCount="indefinite" />
+                        </circle>
+                        
+                        <text x="180" y="300" fill="white" font-size="14" opacity="0.7">Microbes + Waste</text>
+                        <text x="500" y="300" fill="white" font-size="14" opacity="0.7">Oxygen + Protons</text>
+                    </svg>
+                </div>
+
+                <!-- Process Steps -->
+                <div data-aos="fade-left">
+                    <div class="step-box">
+                        <span class="step-number gradient-text">01</span>
+                        <h3>Waste Entrance</h3>
+                        <p style="opacity: 0.7;">Organic waste (wastewater, food scrap) enters the anaerobic anode chamber.</p>
+                    </div>
+                    <div class="step-box">
+                        <span class="step-number gradient-text">02</span>
+                        <h3>Bio-Degradation</h3>
+                        <p style="opacity: 0.7;">Electroactive bacteria break down the organic matter, releasing electrons (e-) and protons (H+).</p>
+                    </div>
+                    <div class="step-box">
+                        <span class="step-number gradient-text">03</span>
+                        <h3>Electron Transport</h3>
+                        <p style="opacity: 0.7;">Electrons travel through the anode and the external circuit, generating usable electricity.</p>
+                    </div>
+                    <div class="step-box">
+                        <span class="step-number gradient-text">04</span>
+                        <h3>Proton Exchange</h3>
+                        <p style="opacity: 0.7;">Protons pass through the Proton Exchange Membrane (PEM) to reach the cathode.</p>
+                    </div>
+                    <div class="step-box">
+                        <span class="step-number gradient-text">05</span>
+                        <h3>Reduction Reaction</h3>
+                        <p style="opacity: 0.7;">In the cathode, electrons and protons combine with oxygen to form pure water (H2O).</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p style="opacity: 0.6; text-align: center;">&copy; 2026 MFC Tech. All Rights Reserved.</p>
+    </footer>
+
+    <button id="back-to-top"><i class="fas fa-chevron-up"></i></button>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

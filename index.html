@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microbial Fuel Cell | Turning Waste into Energy</title>
+    <meta name="description" content="Transforming organic waste into sustainable electricity using microbial fuel cell technology.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <style>
+        /* Page-specific hero animations */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+        
+        .hero {
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <!-- Loader -->
+    <div id="loader">
+        <div class="loader-circle"></div>
+    </div>
+
+    <!-- Scroll Progress -->
+    <div id="scroll-progress"></div>
+
+    <!-- Navbar -->
+    <nav>
+        <a href="index.html" class="logo">
+            <i class="fas fa-microbe gradient-text"></i>
+            <span>MFC <span class="gradient-text">Tech</span></span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="working.html">Working</a></li>
+            <li><a href="components.html">Components</a></li>
+            <li><a href="applications.html">Applications</a></li>
+            <li><a href="future.html">Future</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="btn btn-outline" style="padding: 10px 15px; font-size: 1.2rem;">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div id="particles-js"></div>
+        <div class="hero-content" data-aos="zoom-in">
+            <h1 class="floating" style="font-size: 4.5rem; margin-bottom: 1.5rem;">
+                Microbial <span class="gradient-text">Fuel Cell</span>
+            </h1>
+            <p style="font-size: 1.4rem; max-width: 800px; margin: 0 auto 2.5rem; opacity: 0.9;">
+                Transforming Organic Waste into Sustainable Electricity
+            </p>
+            <div class="hero-btns" style="display: flex; gap: 20px; justify-content: center;">
+                <a href="working.html" class="btn btn-primary">Explore Project <i class="fas fa-arrow-right"></i></a>
+                <a href="about.html" class="btn btn-outline">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section id="intro">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; width: 100%;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; align-items: center;">
+                <div data-aos="fade-right">
+                    <h2 style="font-size: 3rem; margin-bottom: 1.5rem;">The <span class="gradient-text">Future</span> of Green Energy</h2>
+                    <p style="margin-bottom: 1.5rem; font-size: 1.1rem; opacity: 0.8;">
+                        Microbial Fuel Cells (MFCs) represent a revolutionary bio-electrochemical system that harnesses the metabolic power of microorganisms to convert chemical energy from organic waste directly into electrical energy.
+                    </p>
+                    <p style="margin-bottom: 2rem; font-size: 1.1rem; opacity: 0.8;">
+                        This sustainable technology addresses two critical global challenges: waste management and renewable energy production.
+                    </p>
+                    <ul style="list-style: none; margin-bottom: 2rem;">
+                        <li style="margin-bottom: 10px;"><i class="fas fa-check-circle var(--primary)" style="color: var(--primary); margin-right: 10px;"></i> 100% Carbon Neutral</li>
+                        <li style="margin-bottom: 10px;"><i class="fas fa-check-circle var(--primary)" style="color: var(--primary); margin-right: 10px;"></i> Waste-to-Energy Efficiency</li>
+                        <li style="margin-bottom: 10px;"><i class="fas fa-check-circle var(--primary)" style="color: var(--primary); margin-right: 10px;"></i> Sustainable Water Treatment</li>
+                    </ul>
+                </div>
+                <div class="glass-card" data-aos="fade-left" style="padding: 0; overflow: hidden; height: 400px; display: flex; align-items: center; justify-content: center; position: relative;">
+                    <img src="assets/img/1.png" alt="MFC Innovation" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="stats" style="background: rgba(0, 255, 136, 0.02);">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; width: 100%;">
+            <h2 class="gradient-text" style="text-align: center; margin-bottom: 4rem; font-size: 2.5rem;">Sustainability Impact</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+                <div class="glass-card stat-card" data-aos="flip-up">
+                    <span class="stat-number gradient-text" data-target="95">0</span>
+                    <p>Waste Reduction %</p>
+                </div>
+                <div class="glass-card stat-card" data-aos="flip-up" data-aos-delay="100">
+                    <span class="stat-number gradient-text" data-target="120">0</span>
+                    <p>Energy Produced (W/m³)</p>
+                </div>
+                <div class="glass-card stat-card" data-aos="flip-up" data-aos-delay="200">
+                    <span class="stat-number gradient-text" data-target="100">0</span>
+                    <p>Renewable Efficiency</p>
+                </div>
+                <div class="glass-card stat-card" data-aos="flip-up" data-aos-delay="300">
+                    <span class="stat-number gradient-text" data-target="500">0</span>
+                    <p>Metric Tons of CO2 Saved</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simulator Section -->
+    <section id="simulator">
+        <div class="container" style="max-width: 1000px; margin: 0 auto; width: 100%;">
+            <h2 class="gradient-text" style="text-align: center; margin-bottom: 3rem; font-size: 2.5rem;">MFC Energy Simulator</h2>
+            <div class="glass-card" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; align-items: center;">
+                
+                <div class="simulator-controls">
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label>Select Waste Substrate</label>
+                        <select id="waste-type" class="glass" style="width: 100%; padding: 15px; border-radius: 10px; color: #fff; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); outline: none;">
+                            <option value="domestic">Domestic Wastewater</option>
+                            <option value="industrial">Industrial Waste</option>
+                            <option value="food">Organic Food Waste</option>
+                            <option value="manure">Agricultural Manure</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 30px;">
+                        <label>Waste Amount (kg)</label>
+                        <input type="number" id="waste-amount" class="glass" placeholder="e.g. 5.5" step="0.1" style="width: 100%; padding: 15px; border-radius: 10px; color: #fff; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); outline: none;">
+                    </div>
+                    <button id="simulate-btn" class="btn btn-primary" style="width: 100%; justify-content: center;">Generate Power <i class="fas fa-bolt"></i></button>
+                </div>
+
+                <div class="simulator-display" style="text-align: center;">
+                    <div class="battery-container" style="width: 100px; height: 180px; border: 4px solid var(--glass-border); margin: 0 auto 30px; border-radius: 10px; position: relative; padding: 5px;">
+                        <div id="battery-fill" style="position: absolute; bottom: 5px; left: 5px; right: 5px; height: 0%; background: linear-gradient(to top, var(--primary), var(--secondary)); border-radius: 5px; transition: height 1s ease-out;"></div>
+                        <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 40px; height: 12px; background: var(--glass-border); border-radius: 3px;"></div>
+                    </div>
+                    <div class="output-stats">
+                        <p style="font-size: 1.2rem; margin-bottom: 10px;">Output: <span id="energy-value" class="gradient-text" style="font-weight: 900; font-size: 2rem;">0.00</span> mW</p>
+                        <p style="opacity: 0.7;">Efficiency: <span id="efficiency-value">0</span>%</p>
+                        <p id="status-msg" class="gradient-text" style="margin-top: 15px; font-weight: 600;"></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <a href="index.html" class="logo" style="margin-bottom: 20px; display: inline-flex;">
+                    <i class="fas fa-microbe gradient-text"></i>
+                    <span>MFC <span class="gradient-text">Tech</span></span>
+                </a>
+                <p style="opacity: 0.7;">Leading the way in sustainable bio-energy innovation. Turning the world's waste into the power of tomorrow.</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 20px;">Quick Links</h4>
+                <ul style="list-style: none; line-height: 2;">
+                    <li><a href="index.html" style="text-decoration: none; color: inherit; opacity: 0.7;">Home</a></li>
+                    <li><a href="about.html" style="text-decoration: none; color: inherit; opacity: 0.7;">About Project</a></li>
+                    <li><a href="working.html" style="text-decoration: none; color: inherit; opacity: 0.7;">Working Principle</a></li>
+                    <li><a href="future.html" style="text-decoration: none; color: inherit; opacity: 0.7;">Future Scope</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 20px;">Contact Info</h4>
+                <p style="opacity: 0.7; margin-bottom: 10px;"><i class="fas fa-envelope gradient-text" style="margin-right: 10px;"></i> info@mfctech.com</p>
+                <p style="opacity: 0.7; margin-bottom: 10px;"><i class="fas fa-location-dot gradient-text" style="margin-right: 10px;"></i> Innovation Lab, Tech University</p>
+            </div>
+        </div>
+        <hr style="border: 0; border-top: 1px solid var(--glass-border); margin: 40px 0;">
+        <div style="display: flex; justify-content: space-between; align-items: center; opacity: 0.6; font-size: 0.9rem;">
+            <p>&copy; 2026 MFC Tech. All Rights Reserved.</p>
+            <div style="display: flex; gap: 20px;">
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-linkedin"></i>
+                <i class="fab fa-github"></i>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top"><i class="fas fa-chevron-up"></i></button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/simulator.js"></script>
+    
+    <script>
+        // Particle.js Config
+        particlesJS('particles-js', {
+            "particles": {
+                "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#00ff88" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.5, "random": false },
+                "size": { "value": 3, "random": true },
+                "line_linked": { "enable": true, "distance": 150, "color": "#00ff88", "opacity": 0.4, "width": 1 },
+                "move": { "enable": true, "speed": 2, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" }, "resize": true },
+                "modes": { "grab": { "distance": 140, "line_linked": { "opacity": 1 } } }
+            },
+            "retina_detect": true
+        });
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.stat-number');
+        const speed = 200;
+
+        const startCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 1);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // Trigger counters on scroll
+        const statsSection = document.querySelector('#stats');
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                startCounters();
+                observer.unobserve(statsSection);
+            }
+        }, { threshold: 0.5 });
+
+        // Mouse Parallax for Hero
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+            const heroContent = document.querySelector('.hero-content');
+            if (heroContent) {
+                heroContent.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            }
+        });
+    </script>
+</body>
+</html>

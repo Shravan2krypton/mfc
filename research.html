@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research & Analysis | MFC Data Insights</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <style>
+        .research-board {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .sticky-note {
+            aspect-ratio: 1/1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            border-radius: 10px;
+            transform: rotate(-2deg);
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .sticky-note:nth-child(even) { transform: rotate(2deg); }
+        .sticky-note:hover { transform: rotate(0deg) scale(1.1); z-index: 10; }
+
+        .note-green { background: #dcfce7; color: #166534; }
+        .note-blue { background: #dbeafe; color: #1e40af; }
+        .note-yellow { background: #fef9c3; color: #854d0e; }
+        .note-pink { background: #fce7f3; color: #9d174d; }
+
+        .chart-container {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <div id="loader"><div class="loader-circle"></div></div>
+    <div id="scroll-progress"></div>
+
+    <nav>
+        <a href="index.html" class="logo">
+            <i class="fas fa-microbe gradient-text"></i>
+            <span>MFC <span class="gradient-text">Tech</span></span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="working.html">Working</a></li>
+            <li><a href="components.html">Components</a></li>
+            <li><a href="applications.html">Applications</a></li>
+            <li><a href="future.html">Future</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="page-header" style="min-height: 40vh; text-align: center; padding-top: 150px;">
+        <h1 class="gradient-text" style="font-size: 3.5rem;" data-aos="fade-down">Research & Analysis</h1>
+        <p style="opacity: 0.8; font-size: 1.2rem;" data-aos="fade-up">AEIOU Summary & Data Visualization</p>
+    </section>
+
+    <section>
+        <div class="container" style="max-width: 1200px; margin: 0 auto; width: 100%;">
+            
+            <h2 class="gradient-text" style="margin-bottom: 2rem;">AEIOU Framework</h2>
+            <div class="research-board">
+                <div class="sticky-note note-green" data-aos="zoom-in">
+                    <h3>Activities</h3>
+                    <p>Waste collection, bacterial inoculation, voltage monitoring, chamber maintenance.</p>
+                </div>
+                <div class="sticky-note note-blue" data-aos="zoom-in" data-aos-delay="100">
+                    <h3>Environments</h3>
+                    <p>Anaerobic chambers, wastewater plants, rural off-grid sites, high-tech labs.</p>
+                </div>
+                <div class="sticky-note note-yellow" data-aos="zoom-in" data-aos-delay="200">
+                    <h3>Interactions</h3>
+                    <p>Microbe-electrode electron transfer, proton diffusion through membrane, data logging.</p>
+                </div>
+                <div class="sticky-note note-pink" data-aos="zoom-in" data-aos-delay="300">
+                    <h3>Objects</h3>
+                    <p>Electrodes, PEM membranes, multimeters, bioreactors, waste substrates.</p>
+                </div>
+                <div class="sticky-note note-green" data-aos="zoom-in" data-aos-delay="400">
+                    <h3>Users</h3>
+                    <p>Research scientists, environmental engineers, sustainable city planners.</p>
+                </div>
+            </div>
+
+            <h2 class="gradient-text" style="margin-bottom: 2rem;">Performance Analysis</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 30px;">
+                <div class="chart-container" data-aos="fade-right">
+                    <h3>Energy Output vs Waste Amount</h3>
+                    <canvas id="energyChart"></canvas>
+                </div>
+                <div class="chart-container" data-aos="fade-left">
+                    <h3>Efficiency Comparison</h3>
+                    <canvas id="efficiencyChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p style="opacity: 0.6; text-align: center;">&copy; 2026 MFC Tech. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Energy Chart
+        const ctx1 = document.getElementById('energyChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'line',
+            data: {
+                labels: ['1kg', '2kg', '3kg', '4kg', '5kg', '6kg'],
+                datasets: [{
+                    label: 'Power Output (mW)',
+                    data: [150, 320, 580, 890, 1100, 1450],
+                    borderColor: '#00ff88',
+                    backgroundColor: 'rgba(0, 255, 136, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { labels: { color: '#fff' } } },
+                scales: {
+                    y: { grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#fff' } },
+                    x: { grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#fff' } }
+                }
+            }
+        });
+
+        // Efficiency Chart
+        const ctx2 = document.getElementById('efficiencyChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: ['Domestic Waste', 'Industrial Waste', 'Food Scrap', 'Manure'],
+                datasets: [{
+                    label: 'Conversion Efficiency (%)',
+                    data: [65, 82, 74, 91],
+                    backgroundColor: ['#00ff88', '#00d4ff', '#0088ff', '#ffaa00'],
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { labels: { color: '#fff' } } },
+                scales: {
+                    y: { grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#fff' } },
+                    x: { grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#fff' } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

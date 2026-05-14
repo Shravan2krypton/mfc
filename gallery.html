@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Gallery | MFC Visuals</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <style>
+        .gallery-masonry {
+            column-count: 3;
+            column-gap: 20px;
+            padding: 20px 0;
+        }
+
+        .gallery-item {
+            display: inline-block;
+            width: 100%;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            border: 1px solid var(--glass-border);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Lightbox */
+        #lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 40px;
+        }
+
+        #lightbox img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 10px;
+            box-shadow: 0 0 30px var(--primary-glow);
+        }
+
+        @media (max-width: 992px) { .gallery-masonry { column-count: 2; } }
+        @media (max-width: 600px) { .gallery-masonry { column-count: 1; } }
+    </style>
+</head>
+<body data-theme="dark">
+    <div id="loader"><div class="loader-circle"></div></div>
+    <div id="scroll-progress"></div>
+
+    <nav>
+        <a href="index.html" class="logo">
+            <i class="fas fa-microbe gradient-text"></i>
+            <span>MFC <span class="gradient-text">Tech</span></span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="working.html">Working</a></li>
+            <li><a href="components.html">Components</a></li>
+            <li><a href="applications.html">Applications</a></li>
+            <li><a href="future.html">Future</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="page-header" style="min-height: 40vh; text-align: center; padding-top: 150px;">
+        <h1 class="gradient-text" style="font-size: 3.5rem;" data-aos="fade-down">Visual Gallery</h1>
+        <p style="opacity: 0.8; font-size: 1.2rem;" data-aos="fade-up">A Glimpse into the Bio-Energy Lab</p>
+    </section>
+
+    <section>
+        <div class="container" style="max-width: 1200px; margin: 0 auto; width: 100%;">
+            <div class="gallery-masonry">
+                <div class="gallery-item" data-aos="fade-up" onclick="openLightbox('assets/img/1.png')">
+                    <img src="assets/img/1.png" alt="MFC Innovation">
+                    <div class="gallery-overlay"><h4>MFC Innovation</h4></div>
+                </div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="100" onclick="openLightbox('assets/img/2.png')">
+                    <img src="assets/img/2.png" alt="Smart City">
+                    <div class="gallery-overlay"><h4>Bio-Energy Cities</h4></div>
+                </div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="200" onclick="openLightbox('assets/img/3.png')">
+                    <img src="assets/img/3.png" alt="Microscopic View">
+                    <div class="gallery-overlay"><h4>Microscopic View</h4></div>
+                </div>
+                <div class="gallery-item" data-aos="fade-up" onclick="openLightbox('assets/img/4.png')">
+                    <img src="assets/img/4.png" alt="Waste Treatment">
+                    <div class="gallery-overlay"><h4>Waste Treatment</h4></div>
+                </div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="100" onclick="openLightbox('assets/img/5.png')">
+                    <img src="assets/img/5.png" alt="Lab Research">
+                    <div class="gallery-overlay"><h4>Lab Research</h4></div>
+                </div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="200" onclick="openLightbox('assets/img/6.png')">
+                    <img src="assets/img/6.png" alt="Energy Roadmap">
+                    <div class="gallery-overlay"><h4>Energy Roadmap</h4></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="lightbox" onclick="this.style.display='none'">
+        <img id="lightbox-img" src="" alt="Zoomed">
+    </div>
+
+    <footer>
+        <p style="opacity: 0.6; text-align: center;">&copy; 2026 MFC Tech. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>

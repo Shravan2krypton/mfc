@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MFC Components | The Building Blocks</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <style>
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .component-card {
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .component-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .component-card:hover .component-icon {
+            transform: scale(1.2) rotate(10deg);
+            filter: drop-shadow(0 0 10px var(--primary));
+        }
+
+        .details-overlay {
+            margin-top: auto;
+            padding-top: 20px;
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <div id="loader"><div class="loader-circle"></div></div>
+    <div id="scroll-progress"></div>
+
+    <nav>
+        <a href="index.html" class="logo">
+            <i class="fas fa-microbe gradient-text"></i>
+            <span>MFC <span class="gradient-text">Tech</span></span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="working.html">Working</a></li>
+            <li><a href="components.html">Components</a></li>
+            <li><a href="applications.html">Applications</a></li>
+            <li><a href="future.html">Future</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="page-header" style="min-height: 40vh; text-align: center; padding-top: 150px;">
+        <h1 class="gradient-text" style="font-size: 3.5rem;" data-aos="fade-down">Core Components</h1>
+        <p style="opacity: 0.8; font-size: 1.2rem;" data-aos="fade-up">The Anatomy of a Microbial Fuel Cell</p>
+    </section>
+
+    <section>
+        <div class="container" style="max-width: 1200px; margin: 0 auto; width: 100%;">
+            <div class="component-grid">
+                
+                <!-- Anode -->
+                <div class="glass-card component-card" data-aos="fade-up">
+                    <span class="tag">Essential</span>
+                    <i class="fas fa-battery-half component-icon gradient-text"></i>
+                    <h3>Anode Chamber</h3>
+                    <p style="opacity: 0.7; margin-bottom: 15px;">The anaerobic environment where bacteria grow and oxidize organic matter to produce electrons.</p>
+                    <div class="details-overlay">
+                        <ul style="list-style: none; font-size: 0.9rem; opacity: 0.6;">
+                            <li>• Must be oxygen-free</li>
+                            <li>• Contains biocatalysts</li>
+                            <li>• High surface area</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Cathode -->
+                <div class="glass-card component-card" data-aos="fade-up" data-aos-delay="100">
+                    <span class="tag">Essential</span>
+                    <i class="fas fa-battery-full component-icon gradient-text"></i>
+                    <h3>Cathode Chamber</h3>
+                    <p style="opacity: 0.7; margin-bottom: 15px;">The aerobic chamber where electrons are consumed by reacting with oxygen and protons.</p>
+                    <div class="details-overlay">
+                        <ul style="list-style: none; font-size: 0.9rem; opacity: 0.6;">
+                            <li>• High oxygen supply</li>
+                            <li>• Facilitates reduction</li>
+                            <li>• Forms H2O as byproduct</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Electrodes -->
+                <div class="glass-card component-card" data-aos="fade-up" data-aos-delay="200">
+                    <span class="tag">Material</span>
+                    <i class="fas fa-bolt component-icon gradient-text"></i>
+                    <h3>Electrodes</h3>
+                    <p style="opacity: 0.7; margin-bottom: 15px;">Conductive materials like Carbon Cloth or Graphite felt used to collect and transfer electrons.</p>
+                    <div class="details-overlay">
+                        <ul style="list-style: none; font-size: 0.9rem; opacity: 0.6;">
+                            <li>• High conductivity</li>
+                            <li>• Biocompatible</li>
+                            <li>• Chemically stable</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Membrane -->
+                <div class="glass-card component-card" data-aos="fade-up" data-aos-delay="300">
+                    <span class="tag">Filter</span>
+                    <i class="fas fa-filter component-icon gradient-text"></i>
+                    <h3>PEM Membrane</h3>
+                    <p style="opacity: 0.7; margin-bottom: 15px;">Proton Exchange Membrane (e.g., Nafion) that allows protons to pass while blocking oxygen.</p>
+                    <div class="details-overlay">
+                        <ul style="list-style: none; font-size: 0.9rem; opacity: 0.6;">
+                            <li>• Selective permeability</li>
+                            <li>• Low internal resistance</li>
+                            <li>• Blocks oxygen diffusion</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Bioreactors -->
+                <div class="glass-card component-card" data-aos="fade-up">
+                    <span class="tag">Structural</span>
+                    <i class="fas fa-flask component-icon gradient-text"></i>
+                    <h3>Bioreactors</h3>
+                    <p style="opacity: 0.7; margin-bottom: 15px;">The housing unit designed to optimize the growth of microorganisms and energy density.</p>
+                </div>
+
+                <!-- Electrolytes -->
+                <div class="glass-card component-card" data-aos="fade-up" data-aos-delay="100">
+                    <span class="tag">Chemical</span>
+                    <i class="fas fa-vial component-icon gradient-text"></i>
+                    <h3>Electrolytes</h3>
+                    <p style="opacity: 0.7; margin-bottom: 15px;">Conductive fluids that facilitate the movement of ions within the chambers.</p>
+                </div>
+
+                <!-- Sensors -->
+                <div class="glass-card component-card" data-aos="fade-up" data-aos-delay="200">
+                    <span class="tag">Control</span>
+                    <i class="fas fa-microchip component-icon gradient-text"></i>
+                    <h3>Sensors & IoT</h3>
+                    <p style="opacity: 0.7; margin-bottom: 15px;">Monitoring devices for pH, temperature, and voltage output to optimize efficiency.</p>
+                </div>
+
+                <!-- Pump -->
+                <div class="glass-card component-card" data-aos="fade-up" data-aos-delay="300">
+                    <span class="tag">Mechanical</span>
+                    <i class="fas fa-wind component-icon gradient-text"></i>
+                    <h3>Pump & Tubing</h3>
+                    <p style="opacity: 0.7; margin-bottom: 15px;">System used for continuous supply of organic substrates and removal of waste.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p style="opacity: 0.6; text-align: center;">&copy; 2026 MFC Tech. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

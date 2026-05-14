@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About MFC | The Future of Bioelectricity</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <style>
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--glass-border);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background: inherit;
+            width: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background: var(--primary);
+            border: 4px solid var(--bg-dark);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+        
+        .left { left: 0; }
+        .right { left: 50%; }
+        
+        .right::after { left: -10px; }
+        
+        .timeline-content {
+            padding: 20px 30px;
+            position: relative;
+            border-radius: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item::after { left: 21px; }
+            .right { left: 0%; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <!-- Loader & Progress -->
+    <div id="loader"><div class="loader-circle"></div></div>
+    <div id="scroll-progress"></div>
+
+    <!-- Navbar -->
+    <nav>
+        <a href="index.html" class="logo">
+            <i class="fas fa-microbe gradient-text"></i>
+            <span>MFC <span class="gradient-text">Tech</span></span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="working.html">Working</a></li>
+            <li><a href="components.html">Components</a></li>
+            <li><a href="applications.html">Applications</a></li>
+            <li><a href="future.html">Future</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="btn btn-outline" style="padding: 10px 15px;"><i class="fas fa-moon"></i></button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header" style="min-height: 40vh; text-align: center; padding-top: 150px;">
+        <h1 class="gradient-text" style="font-size: 3.5rem;" data-aos="fade-down">About the Project</h1>
+        <p style="opacity: 0.8; font-size: 1.2rem;" data-aos="fade-up">Evolution of Sustainable Bio-Power</p>
+    </section>
+
+    <!-- Main Content -->
+    <section id="details">
+        <div class="container" style="max-width: 1100px; margin: 0 auto; width: 100%;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; margin-bottom: 80px;">
+                <div data-aos="fade-right">
+                    <h2 class="gradient-text">Microbial Efficiency</h2>
+                    <p style="opacity: 0.8; margin-top: 20px;">The heart of an MFC lies in the bio-film formed on the anode. Bacteria like <i>Geobacter sulfurreducens</i> are capable of transferring electrons directly to the electrode surface, a process known as extracellular electron transfer.</p>
+                </div>
+                <div class="glass-card" style="padding: 0; overflow: hidden; height: 300px; border-radius: 20px;" data-aos="fade-left">
+                    <img src="assets/img/3.png" alt="Microscopic Bacteria" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-bottom: 80px;">
+                <div class="glass-card" data-aos="fade-up">
+                    <i class="fas fa-microscope gradient-text" style="font-size: 2.5rem; margin-bottom: 1.5rem;"></i>
+                    <h3 style="margin-bottom: 1rem;">What is MFC?</h3>
+                    <p style="opacity: 0.8;">A Microbial Fuel Cell (MFC) is a device that converts chemical energy to electrical energy by the action of microorganisms. It mimics bacterial interactions found in nature to generate power.</p>
+                </div>
+                <div class="glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-leaf gradient-text" style="font-size: 2.5rem; margin-bottom: 1.5rem;"></i>
+                    <h3 style="margin-bottom: 1rem;">Environmental Impact</h3>
+                    <p style="opacity: 0.8;">MFCs provide a dual benefit: clean electricity generation and efficient waste treatment. They can clean wastewater while powering the treatment plant itself.</p>
+                </div>
+                <div class="glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-rocket gradient-text" style="font-size: 2.5rem; margin-bottom: 1.5rem;"></i>
+                    <h3 style="margin-bottom: 1rem;">Future Vision</h3>
+                    <p style="opacity: 0.8;">We envision a world where every household and industry processes their own waste to generate local, decentralized, and sustainable bioelectricity.</p>
+                </div>
+            </div>
+
+            <!-- Timeline Section -->
+            <h2 class="gradient-text" style="text-align: center; margin-bottom: 3rem; font-size: 2.5rem;" data-aos="fade-up">Historical Evolution</h2>
+            <div class="timeline">
+                <div class="timeline-item left" data-aos="fade-right">
+                    <div class="timeline-content glass">
+                        <h4 class="gradient-text">1911: The Discovery</h4>
+                        <p style="opacity: 0.7;">M.C. Potter first observes electricity generation by bacteria.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right" data-aos="fade-left">
+                    <div class="timeline-content glass">
+                        <h4 class="gradient-text">1931: Development</h4>
+                        <p style="opacity: 0.7;">Barnett Cohen creates first microbial fuel cell series.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left" data-aos="fade-right">
+                    <div class="timeline-content glass">
+                        <h4 class="gradient-text">1970s: NASA Interest</h4>
+                        <p style="opacity: 0.7;">NASA explores MFCs for waste management in space.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right" data-aos="fade-left">
+                    <div class="timeline-content glass">
+                        <h4 class="gradient-text">2000s: Modern Era</h4>
+                        <p style="opacity: 0.7;">Discovery of mediator-less MFCs increases efficiency.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left" data-aos="fade-right">
+                    <div class="timeline-content glass">
+                        <h4 class="gradient-text">Today: Commercialization</h4>
+                        <p style="opacity: 0.7;">Integration with IoT and Smart Cities for scale.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <a href="index.html" class="logo" style="margin-bottom: 20px; display: inline-flex;">
+                    <i class="fas fa-microbe gradient-text"></i>
+                    <span>MFC <span class="gradient-text">Tech</span></span>
+                </a>
+                <p style="opacity: 0.7;">Leading the way in sustainable bio-energy innovation.</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 20px;">Quick Links</h4>
+                <ul style="list-style: none; line-height: 2;">
+                    <li><a href="index.html" style="text-decoration: none; color: inherit; opacity: 0.7;">Home</a></li>
+                    <li><a href="working.html" style="text-decoration: none; color: inherit; opacity: 0.7;">Working Principle</a></li>
+                    <li><a href="contact.html" style="text-decoration: none; color: inherit; opacity: 0.7;">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr style="border: 0; border-top: 1px solid var(--glass-border); margin: 40px 0;">
+        <p style="opacity: 0.6; text-align: center;">&copy; 2026 MFC Tech. All Rights Reserved.</p>
+    </footer>
+
+    <button id="back-to-top"><i class="fas fa-chevron-up"></i></button>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
